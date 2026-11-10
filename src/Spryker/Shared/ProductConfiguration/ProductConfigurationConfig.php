@@ -7,11 +7,11 @@
 
 namespace Spryker\Shared\ProductConfiguration;
 
-use Spryker\Shared\Kernel\AbstractBundleConfig;
+use Spryker\Shared\Kernel\AbstractSharedConfig;
 use Spryker\Shared\ProductConfiguration\Exception\EncryptionKeyNotPreConfigured;
 use Spryker\Shared\ProductConfiguration\Exception\HexInitializationVectorNotPreConfigured;
 
-class ProductConfigurationConfig extends AbstractBundleConfig
+class ProductConfigurationConfig extends AbstractSharedConfig
 {
     /**
      * Specification:
