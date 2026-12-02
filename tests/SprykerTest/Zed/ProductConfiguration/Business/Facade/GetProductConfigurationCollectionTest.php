@@ -46,9 +46,6 @@ class GetProductConfigurationCollectionTest extends Unit
      */
     protected const SKU = '9887571008';
 
-    /**
-     * @var \SprykerTest\Zed\ProductConfiguration\ProductConfigurationBusinessTester
-     */
     protected ProductConfigurationBusinessTester $tester;
 
     public function testGetProductConfigurationReturnsEmptyCollectionWhileNoCriteriaMatched(): void
@@ -151,6 +148,29 @@ class GetProductConfigurationCollectionTest extends Unit
             $productConfigurationCollectionTransfer,
             $productConfigurationTransfer,
         );
+    }
+
+    public function testGetProductConfigurationReturnsTheTimeOfTheLastChange(): void
+    {
+        // Arrange
+        $productConfigurationTransfer = $this->tester->haveProductConfigurationTransferPersisted();
+
+        $productConfigurationCriteriaTransfer = (new ProductConfigurationCriteriaBuilder())
+            ->withProductConfigurationConditions([
+                ProductConfigurationConditionsTransfer::PRODUCT_CONFIGURATION_IDS => [
+                    $productConfigurationTransfer->getIdProductConfiguration(),
+                ],
+            ])
+            ->build();
+
+        // Act
+        $productConfigurationCollectionTransfer = $this->tester
+            ->getFacade()
+            ->getProductConfigurationCollection($productConfigurationCriteriaTransfer);
+
+        // Assert
+        $this->assertCount(1, $productConfigurationCollectionTransfer->getProductConfigurations());
+        $this->assertNotEmpty($productConfigurationCollectionTransfer->getProductConfigurations()->offsetGet(0)->getUpdatedAt());
     }
 
     public function testGetProductConfigurationReturnsCollectionWithFiveProductConfigurationsWhileHavingLimitOffsetPaginationAndSortingApplied(): void
@@ -259,9 +279,6 @@ class GetProductConfigurationCollectionTest extends Unit
     }
 
     /**
-     * @param \Generated\Shared\Transfer\ProductConfigurationCollectionTransfer $productConfigurationCollectionTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationCriteriaTransfer|null $productConfigurationCriteriaTransfer
-     *
      * @return list<int>
      */
     protected function getProductConfigurationCollectionProductConfigurationIds(
@@ -285,8 +302,7 @@ class GetProductConfigurationCollectionTest extends Unit
     }
 
     /**
-     * @param array $productConfigurationIds
-     * @param \Generated\Shared\Transfer\ProductConfigurationCriteriaTransfer $productConfigurationCriteriaTransfer
+     * @param list<int> $productConfigurationIds
      *
      * @return list<int>
      */
@@ -313,7 +329,6 @@ class GetProductConfigurationCollectionTest extends Unit
 
     /**
      * @param list<int>|array $productConfigurationIds
-     * @param \Generated\Shared\Transfer\PaginationTransfer|null $paginationTransfer
      *
      * @return list<int>
      */
@@ -340,7 +355,6 @@ class GetProductConfigurationCollectionTest extends Unit
 
     /**
      * @param list<int>|array $productConfigurationIds
-     * @param \Generated\Shared\Transfer\SortTransfer $sortTransfer
      *
      * @return list<int>
      */

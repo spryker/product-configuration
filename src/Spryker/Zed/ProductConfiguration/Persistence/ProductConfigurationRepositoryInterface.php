@@ -15,4 +15,11 @@ interface ProductConfigurationRepositoryInterface
     public function getProductConfigurationCollection(
         ProductConfigurationCriteriaTransfer $productConfigurationCriteriaTransfer
     ): ProductConfigurationCollectionTransfer;
+
+    /**
+     * @param list<int> $productConcreteIds
+     *
+     * @return list<int>
+     */
+    public function getProductConcreteIdsWithProductConfiguration(array $productConcreteIds): array;
 }

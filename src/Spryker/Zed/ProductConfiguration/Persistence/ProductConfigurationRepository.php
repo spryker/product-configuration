@@ -11,6 +11,7 @@ use Generated\Shared\Transfer\PaginationTransfer;
 use Generated\Shared\Transfer\ProductConfigurationCollectionTransfer;
 use Generated\Shared\Transfer\ProductConfigurationConditionsTransfer;
 use Generated\Shared\Transfer\ProductConfigurationCriteriaTransfer;
+use Orm\Zed\ProductConfiguration\Persistence\Map\SpyProductConfigurationTableMap;
 use Orm\Zed\ProductConfiguration\Persistence\SpyProductConfigurationQuery;
 use Propel\Runtime\ActiveQuery\Criteria;
 use Propel\Runtime\ActiveQuery\ModelCriteria;
@@ -23,10 +24,6 @@ class ProductConfigurationRepository extends AbstractRepository implements Produ
 {
     /**
      * @module Product
-     *
-     * @param \Generated\Shared\Transfer\ProductConfigurationCriteriaTransfer $productConfigurationCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationCollectionTransfer
      */
     public function getProductConfigurationCollection(
         ProductConfigurationCriteriaTransfer $productConfigurationCriteriaTransfer
@@ -54,6 +51,28 @@ class ProductConfigurationRepository extends AbstractRepository implements Produ
                 $productConfigurationQuery->find(),
                 $productConfigurationCollectionTransfer,
             );
+    }
+
+    /**
+     * @param list<int> $productConcreteIds
+     *
+     * @return list<int>
+     */
+    public function getProductConcreteIdsWithProductConfiguration(array $productConcreteIds): array
+    {
+        if ($productConcreteIds === []) {
+            return [];
+        }
+
+        $productConcreteIdsWithProductConfiguration = $this->getFactory()
+            ->createProductConfigurationQuery()
+            ->filterByFkProduct($productConcreteIds, Criteria::IN)
+            ->select([SpyProductConfigurationTableMap::COL_FK_PRODUCT])
+            ->distinct()
+            ->find()
+            ->getData();
+
+        return array_values(array_map('intval', $productConcreteIdsWithProductConfiguration));
     }
 
     protected function applyProductConfigurationFilters(

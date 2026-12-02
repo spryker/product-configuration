@@ -9,6 +9,7 @@
         <property name="configuratorKey" type="string"/>
         <property name="isComplete" type="bool"/>
         <property name="uuid" type="string"/>
+        <property name="updatedAt" type="string"/>
     </transfer>
 
     <transfer name="ProductConfigurationInstance">
@@ -145,5 +146,40 @@
     <transfer name="Error">
         <property name="message" type="string"/>
         <property name="entityIdentifier" type="string"/>
+        <property name="parameters" type="array" singular="parameter"/>
+    </transfer>
+
+    <transfer name="ErrorCollection" strict="true">
+        <property name="errors" type="Error[]" singular="error"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationCollectionRequest" strict="true">
+        <property name="productConfigurations" type="ProductConfiguration[]" singular="productConfiguration"/>
+        <property name="isTransactional" type="bool"/>
+        <property name="isValidatorRequired" type="bool"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationCollectionResponse" strict="true">
+        <property name="productConfigurations" type="ProductConfiguration[]" singular="productConfiguration"/>
+        <property name="errors" type="Error[]" singular="error"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateCriteria" strict="true">
+        <property name="productConfigurationTemplateConditions" type="ProductConfigurationTemplateConditions"/>
+        <property name="sortCollection" type="Sort[]" singular="sort"/>
+        <property name="pagination" type="Pagination"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateConditions" strict="true">
+        <property name="configuratorKeys" type="string[]" singular="configuratorKey"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateCollection" strict="true">
+        <property name="productConfigurationTemplateFiles" type="ProductConfigurationTemplateFile[]" singular="productConfigurationTemplateFile"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateFile" strict="true">
+        <property name="configuratorKey" type="string"/>
+        <property name="filePath" type="string"/>
     </transfer>
 </transfers>

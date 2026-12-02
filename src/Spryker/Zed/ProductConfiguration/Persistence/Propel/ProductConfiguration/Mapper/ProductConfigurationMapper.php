@@ -25,11 +25,17 @@ class ProductConfigurationMapper
         return $productConfigurationTransfer->fromArray($productConfigurationEntity->toArray(), true);
     }
 
+    public function mapProductConfigurationTransferToProductConfigurationEntity(
+        ProductConfigurationTransfer $productConfigurationTransfer,
+        SpyProductConfiguration $productConfigurationEntity
+    ): SpyProductConfiguration {
+        $productConfigurationEntity->fromArray($productConfigurationTransfer->modifiedToArray());
+
+        return $productConfigurationEntity;
+    }
+
     /**
      * @param \Propel\Runtime\Collection\ObjectCollection<\Orm\Zed\ProductConfiguration\Persistence\SpyProductConfiguration> $productConfigurationEntityCollection
-     * @param \Generated\Shared\Transfer\ProductConfigurationCollectionTransfer $productConfigurationCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationCollectionTransfer
      */
     public function mapProductConfigurationEntityCollectionToProductConfigurationCollectionTransfer(
         ObjectCollection $productConfigurationEntityCollection,

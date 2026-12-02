@@ -1,0 +1,4 @@
+product_configuration.validation.configurator_key_not_supported,"Für den Konfigurator-Schlüssel %configurator_key% ist keine Validierung verfügbar."
+product_configuration.validation.product_configuration_not_found,"Die Produktkonfiguration wurde nicht gefunden."
+product_configuration.validation.product_configuration_not_unique,"Ein Produkt kann nur eine Produktkonfiguration haben."
+product_configuration.validation.product_not_found,"Das Produkt wurde nicht gefunden."

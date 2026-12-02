@@ -26,8 +26,6 @@ class ProductConfigurationHelper extends Module
 
     /**
      * @param array<string, mixed> $seed
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationTransfer
      */
     public function haveProductConfigurationTransfer(array $seed = []): ProductConfigurationTransfer
     {
@@ -46,8 +44,6 @@ class ProductConfigurationHelper extends Module
 
     /**
      * @param array<string, mixed> $seed
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationTransfer|null
      */
     public function haveProductConfigurationTransferPersisted(array $seed = []): ?ProductConfigurationTransfer
     {
@@ -66,6 +62,15 @@ class ProductConfigurationHelper extends Module
         }
 
         return $productConfigurationCollectionTransfer;
+    }
+
+    public function addProductConfigurationCleanupForProductConcrete(int $idProductConcrete): void
+    {
+        $this->getDataCleanupHelper()->_addCleanup(function () use ($idProductConcrete): void {
+            SpyProductConfigurationQuery::create()
+                ->filterByFkProduct($idProductConcrete)
+                ->delete();
+        });
     }
 
     protected function persistProductConfiguration(ProductConfigurationTransfer $productConfigurationTransfer): ProductConfigurationTransfer

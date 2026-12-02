@@ -7,15 +7,14 @@
 
 namespace Spryker\Zed\ProductConfiguration\Business\ProductConfiguration\Reader;
 
+use ArrayObject;
 use Generated\Shared\Transfer\ProductConfigurationCollectionTransfer;
+use Generated\Shared\Transfer\ProductConfigurationConditionsTransfer;
 use Generated\Shared\Transfer\ProductConfigurationCriteriaTransfer;
 use Spryker\Zed\ProductConfiguration\Persistence\ProductConfigurationRepositoryInterface;
 
 class ProductConfigurationReader implements ProductConfigurationReaderInterface
 {
-    /**
-     * @var \Spryker\Zed\ProductConfiguration\Persistence\ProductConfigurationRepositoryInterface
-     */
     protected ProductConfigurationRepositoryInterface $productConfigurationRepository;
 
     public function __construct(
@@ -29,5 +28,35 @@ class ProductConfigurationReader implements ProductConfigurationReaderInterface
     ): ProductConfigurationCollectionTransfer {
         return $this->productConfigurationRepository
             ->getProductConfigurationCollection($productConfigurationCriteriaTransfer);
+    }
+
+    /**
+     * @param \ArrayObject<array-key, \Generated\Shared\Transfer\ProductConfigurationTransfer> $productConfigurationTransfers
+     *
+     * @return array<int, \Generated\Shared\Transfer\ProductConfigurationTransfer>
+     */
+    public function getStoredProductConfigurationTransfersIndexedById(ArrayObject $productConfigurationTransfers): array
+    {
+        $productConfigurationIds = [];
+        foreach ($productConfigurationTransfers as $productConfigurationTransfer) {
+            $productConfigurationIds[] = $productConfigurationTransfer->getIdProductConfigurationOrFail();
+        }
+
+        if ($productConfigurationIds === []) {
+            return [];
+        }
+
+        $productConfigurationCollectionTransfer = $this->productConfigurationRepository->getProductConfigurationCollection(
+            (new ProductConfigurationCriteriaTransfer())->setProductConfigurationConditions(
+                (new ProductConfigurationConditionsTransfer())->setProductConfigurationIds($productConfigurationIds),
+            ),
+        );
+
+        $storedProductConfigurationTransfers = [];
+        foreach ($productConfigurationCollectionTransfer->getProductConfigurations() as $storedProductConfigurationTransfer) {
+            $storedProductConfigurationTransfers[$storedProductConfigurationTransfer->getIdProductConfigurationOrFail()] = $storedProductConfigurationTransfer;
+        }
+
+        return $storedProductConfigurationTransfers;
     }
 }
